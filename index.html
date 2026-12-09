@@ -1,0 +1,245 @@
+<title>Veille compliance</title>
+<meta name="claude:search" content="Application illustrée de veille compliance hebdomadaire sur la LCB-FT, l'anticorruption, le devoir de vigilance et la déontologie. On choisit une semaine et on parcourt une frise des événements, le top 5, des décisions commentées avec schémas, des bandes colorées par pilier, un graphique des notes du GAFI et un radar des échéances. Ressemble à une newsletter juridique illustrée en mode magazine.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, but an illustrated weekly magazine rather than a report
+   IDEA a printed compliance gazette: night-blue cover, one colour per pillar like section tabs of a dossier
+   PICTURE the cover's banknote stack for the figure of the week, then line illustrations per pillar and schemas per decision
+   COLOUR night blue ground, white cards, yellow cover card, four pillar colours used as full bands
+   TYPE Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT laptop: title left, figure card right, week strip full width; phone: stacked, strip as rows, bands stack */
+:root{color-scheme:dark;--night:#0f1130;--night2:#171a45;--line:#2b2f6a;--txt:#eef0ff;--dim:#a9aee0;--card:#ffffff;--ink:#14152b;--mute:#5a5d78;--sun:#ffd23f;--lcb:#3346ff;--anticor:#ff5a36;--vigil:#12a26e;--deonto:#0e95a3}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--night);color:var(--txt);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--night);z-index:30}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(15,17,48,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:10px}
+.brand{font:800 22px/1 "Sofia Sans Condensed",sans-serif;letter-spacing:-.01em;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand svg{width:26px;height:26px}
+select{font:500 15px "Instrument Sans",sans-serif;color:var(--txt);background:var(--night2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;width:100%}
+.nav a{white-space:nowrap;color:var(--dim);text-decoration:none;font-size:14px;font-weight:500;padding:6px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.nav a i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.nav a:hover{background:var(--night2);color:var(--txt)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding-block:clamp(28px,4vw,52px) 24px;align-items:stretch}
+.kicker{color:var(--dim);font-size:14px;margin:0 0 10px}
+h1{font:800 clamp(38px,5.4vw,64px)/1.02 "Sofia Sans Condensed",sans-serif;letter-spacing:-.02em;margin:0 0 16px}
+.chapo{font-size:17px;color:var(--dim);margin:0 0 22px;max-width:60ch}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.count a{text-decoration:none;background:var(--c);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px;color:#fff;overflow:hidden;position:relative;min-height:96px}
+.count b{font:800 34px/1 "Sofia Sans Condensed",sans-serif}
+.count span{font-size:13px;font-weight:600;position:relative}
+.count svg{position:absolute;right:-12px;bottom:-14px;width:76px;height:62px;opacity:.35}
+.calc{background:var(--sun);color:var(--ink);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column}
+.calc .lab{font-weight:600;font-size:14px}
+.calc svg{width:100%;height:150px;margin:6px 0}
+.calc .n{font:800 clamp(52px,6vw,76px)/.95 "Sofia Sans Condensed",sans-serif;letter-spacing:-.02em}
+.calc p{margin:8px 0 10px;font-size:15px;line-height:1.45}
+.calc a{font-size:13px;font-weight:600;margin-top:auto}
+.week{display:grid;grid-template-columns:repeat(var(--days),minmax(0,1fr));gap:8px;margin:8px 0 6px}
+.day{background:var(--night2);border-radius:12px;padding:10px 8px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.day.we{background:transparent;border:1px dashed var(--line)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--dim)}
+.dh b{font:800 24px/1 "Sofia Sans Condensed",sans-serif;color:var(--txt)}
+.ps{display:flex;flex-direction:column;gap:6px}
+.pill{display:block;text-decoration:none;font-size:12.5px;line-height:1.3;font-weight:500;color:#fff;background:var(--c);border-radius:8px;padding:7px 8px}
+.pill:hover{filter:brightness(1.1)}
+.wkcap{font-size:13px;color:var(--dim);margin:0 0 8px}
+.sec{padding-block:clamp(36px,5vw,64px);scroll-margin-top:100px}
+h2{font:800 clamp(30px,4vw,44px)/1.02 "Sofia Sans Condensed",sans-serif;letter-spacing:-.015em;margin:0 0 6px}
+.sub{color:var(--dim);margin:0 0 22px;font-size:15px}
+.top{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.top .card{grid-column:span 2}.top .card:nth-child(-n+2){grid-column:span 3}
+.card{background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{background:var(--c);color:#fff;height:120px;position:relative;display:flex;align-items:flex-end;padding:12px 16px}
+.card .art svg{position:absolute;right:8px;top:6px;height:110px;width:140px}
+.card .art .rk{font:800 56px/.8 "Sofia Sans Condensed",sans-serif;position:relative}
+.card .art .pl{position:absolute;left:16px;top:12px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.2);padding:3px 9px;border-radius:99px}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card h3{font:800 23px/1.08 "Sofia Sans Condensed",sans-serif;margin:0}
+.card p{margin:0;font-size:15px}
+.imp{border-left:3px solid var(--c);padding:2px 0 2px 10px;font-size:14.5px;font-weight:500}
+.srcs{font-size:13px;color:var(--mute);margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 12px}
+.srcs a{color:var(--c);font-weight:600}
+.dec{background:var(--card);color:var(--ink);border-radius:20px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);overflow:hidden;margin-bottom:16px}
+.dec .sch{background:color-mix(in srgb,var(--c) 12%,#fff);padding:20px;display:flex;flex-direction:column;gap:14px}
+.dec .sch h4{margin:0;font-size:13px;font-weight:600;color:var(--c)}
+.dec .who{font:800 26px/1.05 "Sofia Sans Condensed",sans-serif;margin:0}
+.dec .ref{font-size:14px;color:var(--mute)}
+.badge{align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fff;color:var(--mute);border:1px solid #e2e3ee}
+.badge.s2{color:#b23a00;border-color:#f3c9b5}
+.chain{display:flex;flex-direction:column}
+.node{background:#fff;border:2px solid var(--c);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.node.gap{border-style:dashed;border-color:#d2401f;color:#d2401f;background:#fff5f2}
+.node.gap small{font-size:12px;font-weight:600;white-space:nowrap}
+.arw{height:20px;width:2px;background:var(--c);margin-left:22px;position:relative}
+.arw::after{content:"";position:absolute;bottom:-1px;left:-5px;border:6px solid transparent;border-top-color:var(--c);border-bottom:0}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding:0 0 16px 30px;font-size:14px;font-weight:500}
+.steps li::before{content:"";position:absolute;left:6px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--c);background:#fff;z-index:1}
+.steps li::after{content:"";position:absolute;left:12px;top:18px;bottom:0;width:2px;background:color-mix(in srgb,var(--c) 40%,#fff)}
+.steps li:last-child::after{display:none}
+.steps li.done::before{background:var(--c)}
+.steps li.now::before{background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 25%,#fff)}
+.steps li.now{font-weight:700}
+.steps li.next{color:var(--mute)}
+.dec .txt{padding:20px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;align-content:start}
+.dec .txt h5{margin:0 0 3px;font-size:13px;color:var(--mute);font-weight:600}
+.dec .txt div{font-size:15px}
+.dec .txt .act{grid-column:1/-1;background:var(--c);color:#fff;border-radius:12px;padding:12px 14px}
+.dec .txt .act h5{color:#fff;opacity:.9}
+.note{grid-column:1/-1;font-size:14px;color:var(--mute);font-style:italic}
+.calme{border:1px dashed var(--line);border-radius:14px;padding:14px 16px;font-size:15px;color:var(--dim)}
+.calme b{color:var(--txt)}
+.band{background:var(--c);color:#fff;scroll-margin-top:100px}
+.band .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:28px;padding-block:clamp(36px,5vw,60px)}
+.band .art svg{width:100%;max-width:300px;height:auto;display:block;margin-bottom:10px}
+.band h2{color:#fff}
+.band .res{font-size:17px;opacity:.95;margin:0}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.it{background:#fff;color:var(--ink);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.it .d{font:800 18px/1.05 "Sofia Sans Condensed",sans-serif;color:var(--c)}
+.it h3{margin:0;font-size:16.5px;line-height:1.3}
+.it p{margin:0;font-size:14.5px}
+.it .a{font-size:14px;font-weight:600;color:var(--c)}
+.it.wide{grid-column:1/-1}
+.meter{display:grid;grid-template-columns:52px minmax(0,1fr) 92px;gap:2px 10px;align-items:center;font-size:14px;margin-top:6px}
+.meter .k{font-weight:700}
+.segs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;height:14px}
+.segs i{border-radius:3px;background:#e6e7f2}
+.segs i.on{background:var(--lcb)}.segs.low i.on{background:var(--anticor)}
+.meter .v{font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--mute)}
+.meter .l{grid-column:2/4;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.tool{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:start}
+.tool svg{width:90px;height:90px}
+.tool h3{font:800 22px/1.1 "Sofia Sans Condensed",sans-serif;margin:0 0 6px}
+.tool p{margin:0 0 8px;font-size:15px}
+.rat{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rat li{background:var(--night2);border-left:4px solid var(--c);border-radius:10px;padding:12px 14px;font-size:15px}
+.rat a{color:var(--sun);font-weight:600}
+.metro{list-style:none;margin:0;padding:0}
+.metro li{display:grid;grid-template-columns:130px 34px minmax(0,1fr);align-items:center;min-height:52px}
+.metro .w{font:800 19px/1.1 "Sofia Sans Condensed",sans-serif;text-align:right}
+.metro .st{position:relative;align-self:stretch;display:flex;justify-content:center;align-items:center}
+.metro .st::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:var(--line)}
+.metro li:first-child .st::before{top:50%}.metro li:last-child .st::before{bottom:50%}
+.metro .st i{position:relative;width:18px;height:18px;border-radius:50%;background:var(--night);border:4px solid var(--c)}
+.metro li.soon .st i{background:var(--c)}
+.metro li.soon .w{color:var(--sun)}
+.metro .t{font-size:15px;padding-left:6px}
+.metro .t small{display:block;color:var(--dim);font-weight:600;font-size:12px}
+.warn{background:var(--sun);color:var(--ink);border-radius:18px;padding:20px}
+.nil{background:var(--night2);border-radius:18px;padding:20px}
+.warn h3,.nil h3{font:800 24px/1 "Sofia Sans Condensed",sans-serif;margin:0 0 12px}
+.warn ul,.nil ul{margin:0;padding-left:18px;font-size:15px}.warn li,.nil li{margin-bottom:8px}
+footer{color:var(--dim);font-size:13px;padding-block:24px 40px;border-top:1px solid var(--line)}
+.empty{color:var(--dim);font-size:15px}
+.hide{display:none!important}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:center}.calc svg{grid-row:1/5;grid-column:2;height:140px}.top .card,.top .card:nth-child(-n+2){grid-column:span 3}.dec{grid-template-columns:minmax(0,1fr)}.band .wrap{grid-template-columns:minmax(0,1fr)}.band .art{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}.band .art svg{margin:0}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.count{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{display:flex}.calc svg{height:120px}.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}.day.we.none{display:none}.dh{flex-direction:column;gap:2px}.top .card,.top .card:nth-child(-n+2){grid-column:1/-1}.dec .txt{grid-template-columns:minmax(0,1fr)}.items{grid-template-columns:minmax(0,1fr)}.band .art{grid-template-columns:90px minmax(0,1fr)}.tool{grid-template-columns:minmax(0,1fr)}.tool svg{width:70px;height:70px}.metro li{grid-template-columns:84px 30px minmax(0,1fr)}.metro .w{font-size:16px}}
+</style>
+
+<div class="bar"><div class="wrap">
+  <div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"><path d="M20 6v28M10 34h20M6 12h28M6 12l-4 12h8zM34 12l-4 12h8z"/></svg>Veille compliance</div>
+  <label for="wk" class="hide">Semaine</label>
+  <select id="wk"></select>
+  <nav class="nav" id="nav"></nav>
+</div></div>
+<script type="application/json" id="veille-data">
+<!--DATA-->[{"id": "2026-12-09", "periode": "Du 2 au 9 décembre 2026", "debut": "2026-12-02", "fin": "2026-12-09", "genere": "9 décembre 2026", "titre": "La vigilance remonte la chaîne, le GAFI épingle Washington", "chapo": "La chambre criminelle exige d'identifier toute la chaîne d'approvisionnement, le GAFI place les États-Unis en suivi renforcé, deux arrêtés de gel paraissent au JO et l'arrêt libyen nourrit le débat sur la probité.", "calc": {"chiffre": "100 Md£", "texte": "blanchis chaque année au Royaume-Uni, selon l'estimation de la National Crime Agency rappelée avec le plan 2026-2029 contre la criminalité économique.", "src": {"l": "Home Office, 3 déc.", "u": "https://homeofficemedia.blog.gov.uk/2026/12/03/economic-crime-plan-2026-2029-factsheet/"}}, "events": [{"d": "2026-12-01", "p": "lcb", "t": "GAFI : évaluation des États-Unis", "a": "lcb"}, {"d": "2026-12-01", "p": "vigil", "t": "Cass. crim. : diligence raisonnée", "a": "decisions"}, {"d": "2026-12-03", "p": "lcb", "t": "Gel des avoirs : 2 arrêtés signés", "a": "lcb"}, {"d": "2026-12-03", "p": "lcb", "t": "DSA : griefs contre Meta", "a": "decisions"}, {"d": "2026-12-03", "p": "lcb", "t": "Plan britannique 2026-2029", "a": "lcb"}, {"d": "2026-12-03", "p": "anticor", "t": "Arrêt libyen : analyses", "a": "decisions"}, {"d": "2026-12-07", "p": "lcb", "t": "FAQ ACPR-Tracfin", "a": "outils"}, {"d": "2026-12-07", "p": "anticor", "t": "Procès PNF Togo / Guinée", "a": "anticor"}, {"d": "2026-12-08", "p": "anticor", "t": "AFA : bilan du plan national", "a": "anticor"}, {"d": "2026-12-08", "p": "lcb", "t": "Gel des avoirs au JO", "a": "lcb"}, {"d": "2026-12-09", "p": "anticor", "t": "Journée mondiale anticorruption", "a": "radar"}], "top": [{"p": "vigil", "titre": "La diligence raisonnée doit remonter toute la chaîne", "texte": "Pour la chambre criminelle (1er déc.), un système formel ne protège pas l'importateur qui n'identifie pas les fournisseurs de son fournisseur.", "impact": "La traçabilité réelle compte plus que l'existence du dispositif : à transposer aux évaluations de tiers.", "src": [{"l": "Kohen Avocats", "u": "https://kohenavocats.com/diligence-raisonnee-bois-importe-chaine-fournisseurs-chambre-criminelle-1er-decembre-2026/"}]}, {"p": "lcb", "titre": "Le GAFI place les États-Unis en suivi renforcé", "texte": "Évaluation mutuelle du 1er déc. : transparence des bénéficiaires effectifs jugée faible, professions non financières pas pleinement assujetties.", "impact": "Risque pays en hausse pour les contreparties structurées aux États-Unis.", "src": [{"l": "GAFI", "u": "https://www.fatf-gafi.org/en/publications/Mutualevaluations/united-states-mer-2026.html"}]}, {"p": "anticor", "titre": "Affaire libyenne : 5 ans pour Nicolas Sarkozy en appel", "texte": "Arrêt du 30 novembre, analysé toute la semaine. Association de malfaiteurs ; Transparency International et Anticor indemnisées.", "impact": "Les associations agréées s'installent comme acteurs du contentieux de la probité.", "src": [{"l": "Club des juristes", "u": "https://www.leclubdesjuristes.com/justice/affaire-libyenne-les-nouvelles-consequences-de-la-condamnation-de-nicolas-sarkozy-18819/"}]}, {"p": "lcb", "titre": "Bruxelles reproche à Meta ses publicités frauduleuses", "texte": "Conclusions préliminaires DSA (3 déc.) : deepfakes, usurpation de personnalités, faux placements. Jusqu'à 6 % du chiffre d'affaires mondial.", "impact": "Typologies d'arnaque au placement et d'usurpation de marque à intégrer dans la sensibilisation fraude.", "src": [{"l": "Commission européenne", "u": "https://digital-strategy.ec.europa.eu/fr/node/17831"}]}, {"p": "lcb", "titre": "Deux nouveaux arrêtés de gel des avoirs", "texte": "Arrêtés du 3 décembre (art. L. 562-2 et s. du CMF), publiés au JO des 8 et 9 décembre.", "impact": "Mise à jour immédiate des listes de criblage.", "src": [{"l": "JO 8 déc.", "u": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055201932"}, {"l": "JO 9 déc.", "u": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055207764"}]}], "decisions": [{"p": "vigil", "qui": "Cour de cassation, ch. crim.", "date": "1er déc. 2026", "ref": "Pourvois n° 24-87.111 et 24-84.616 · Bulletin", "statut": "secondaire", "schema": {"type": "chaine", "titre": "Où la vigilance a cédé", "etapes": ["Pays de récolte", "Fournisseur de rang 2", "Fournisseur direct", "Importateur"], "trou": 1, "trouLabel": "Non identifié"}, "faits": "Deux importateurs poursuivis pour mise sur le marché de bois sans diligence raisonnée conforme (ipé du Brésil ; espèces protégées), sur le fondement de l'art. 76 IV de la loi n° 2014-1170.", "solution": "Rejet des deux pourvois. Ne pas identifier la chaîne des fournisseurs suffit à caractériser le délit ; la liste des critères de risque n'est pas limitative (rapports d'ONG, indice de corruption du pays de récolte).", "mesures": "Peine prononcée non connue. Peine légale : 2 ans et 100 000 €.", "impact": "Documenter la chaîne amont dans les évaluations de tiers, pas seulement le cocontractant direct. Intégrer l'indice de corruption du pays dans la cotation des fournisseurs.", "src": {"l": "Kohen Avocats", "u": "https://kohenavocats.com/diligence-raisonnee-bois-importe-chaine-fournisseurs-chambre-criminelle-1er-decembre-2026/"}, "enbref": "Deux importateurs de bois sont condamnés faute d'avoir identifié leurs fournisseurs en amont. Les **pourvois sont rejetés**.", "portee": "Un système de diligence formel ne protège pas sans **traçabilité réelle** de la chaîne.", "retenir": "Documenter les **fournisseurs de rang 2** et intégrer l'**indice de corruption** du pays dans la cotation."}, {"p": "anticor", "qui": "Cour d'appel de Paris", "date": "30 nov. 2026", "ref": "Affaire du financement libyen", "statut": "secondaire", "note": "Antérieur à la fenêtre, repris car largement analysé cette semaine.", "schema": {"type": "procedure", "titre": "Où en est la procédure", "etapes": ["Jugement, 1re instance (2025)", "Arrêt d'appel, 30 nov. 2026", "Pourvoi annoncé, non confirmé"], "actuel": 1}, "faits": "Financement présumé de la campagne présidentielle de 2007 par le régime libyen, en échange de contreparties (dossier Senoussi, coopération nucléaire civile).", "solution": "Association de malfaiteurs confirmée pour N. Sarkozy, C. Guéant et B. Hortefeux ; relaxe d'É. Woerth infirmée. Pas de condamnation de N. Sarkozy pour corruption (immunité, art. 67 de la Constitution).", "mesures": "5 ans d'emprisonnement sans mandat de dépôt, 100 000 €, 5 ans d'inéligibilité et d'interdiction du droit de vote. Environ 5,1 M€ à l'État libyen ; 30 000 € chacune à Transparency International et Anticor.", "impact": "Les associations anticorruption sont confirmées comme parties civiles. Les réparations civiles restent exécutoires malgré un pourvoi.", "src": {"l": "Club des juristes", "u": "https://www.leclubdesjuristes.com/justice/affaire-libyenne-les-nouvelles-consequences-de-la-condamnation-de-nicolas-sarkozy-18819/"}, "enbref": "Financement libyen de la campagne de 2007 : l'**association de malfaiteurs** est confirmée. La corruption est écartée par l'**immunité présidentielle**.", "portee": "**5 ans** d'emprisonnement, **100 000 €** d'amende, **5 ans** d'inéligibilité. **5,1 M€** dus à l'État libyen.", "retenir": "**Transparency International** et **Anticor** obtiennent réparation : leur rôle de partie civile se confirme."}, {"p": "lcb", "qui": "Commission européenne", "date": "3 déc. 2026", "ref": "DSA · conclusions préliminaires, Meta", "statut": "officiel", "schema": {"type": "procedure", "titre": "Les étapes DSA", "etapes": ["Enquête ouverte", "Conclusions préliminaires, 3 déc.", "Engagements de Meta ou décision", "Amende jusqu'à 6 % du CA mondial"], "actuel": 1}, "faits": "Techniques de fraude récurrentes non identifiées (usurpation de personnalités, deepfakes, faux placements) ; mesures d'atténuation insuffisantes alors que le risque figurait dans les propres rapports de Meta.", "solution": "Procédure en cours : Meta peut proposer des engagements et conteste les griefs.", "mesures": "Amende encourue : jusqu'à 6 % du chiffre d'affaires mondial.", "impact": "Surveiller les publicités frauduleuses usurpant la marque de son organisation et enrichir la typologie « arnaque au placement ».", "src": {"l": "Commission européenne", "u": "https://digital-strategy.ec.europa.eu/fr/node/17831"}, "enbref": "Meta aurait insuffisamment combattu les **publicités frauduleuses** : deepfakes, faux placements. Ce sont des **conclusions préliminaires**.", "portee": "Amende possible jusqu'à **6 % du chiffre d'affaires mondial**.", "retenir": "Surveiller l'**usurpation de marque** et enrichir la typologie **arnaque au placement**."}], "calme": "AMF : dernière sanction publiée le 20 novembre (Auris Gestion, 700 000 €). CJIP : aucune nouvelle depuis SHAD SA (juillet 2026). AFA : aucune décision de la Commission des sanctions.", "piliers": {"lcb": {"resume": "Gel des avoirs, GAFI et cadre britannique : une semaine dense.", "chart": {"titre": "États-Unis : notes d'efficacité du GAFI", "src": {"l": "GAFI, 1er déc.", "u": "https://www.fatf-gafi.org/en/publications/Mutualevaluations/united-states-mer-2026.html"}, "rows": [{"k": "IO.1", "l": "Compréhension des risques", "v": 3}, {"k": "IO.2", "l": "Coopération internationale", "v": 4}, {"k": "IO.4", "l": "Mesures préventives", "v": 1}, {"k": "IO.5", "l": "Bénéficiaires effectifs", "v": 1}, {"k": "IO.8", "l": "Confiscation", "v": 4}, {"k": "IO.9", "l": "Enquêtes financement du terrorisme", "v": 4}]}, "items": [{"date": "8-9 déc.", "titre": "Deux arrêtés de gel des avoirs", "texte": "Arrêtés du 3 décembre 2026 (art. L. 562-2 et s. du CMF), publiés au JO des 8 et 9 décembre.", "action": "Mettre à jour les listes de criblage.", "src": [{"l": "JO 8 déc.", "u": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055201932"}, {"l": "JO 9 déc.", "u": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055207764"}], "bref": "Deux arrêtés du **3 décembre** publiés au JO des **8 et 9 décembre**. À intégrer au criblage."}, {"date": "1er déc.", "titre": "GAFI : les États-Unis en suivi renforcé", "texte": "Actions prioritaires à mener sous 3 ans. Recommandations 22, 23 et 28 non conformes (avocats, comptables, agents immobiliers) ; Transparency Act restreint aux entités étrangères.", "src": [{"l": "GAFI", "u": "https://www.fatf-gafi.org/en/publications/Mutualevaluations/united-states-mer-2026.html"}], "bref": "**Suivi renforcé** et actions prioritaires sous **3 ans**. Bénéficiaires effectifs jugés **faibles**."}, {"date": "3 déc.", "titre": "Royaume-Uni : plan 2026-2029 contre la criminalité économique", "texte": "Environ 790 M£ sur trois ans, dont environ 520 M£ via la taxe AML, et plus de 500 enquêteurs spécialisés. Pas d'obligation nouvelle pour les entreprises.", "src": [{"l": "GOV.UK", "u": "https://www.gov.uk/government/publications/economic-crime-plan-2026-to-2029"}], "bref": "Environ **790 M£** sur trois ans. Pas d'obligation nouvelle pour les entreprises."}, {"date": "Rappel", "titre": "ANR 2026 : nouveaux secteurs à l'été 2027", "texte": "L'analyse nationale des risques du 25 novembre rehausse l'or et la domiciliation et annonce de nouveaux secteurs, dont la promotion immobilière.", "src": [{"l": "DG Trésor", "u": "https://www.tresor.economie.gouv.fr/Articles/2026/11/03/publication-de-l-analyse-nationale-des-risques-anr-de-blanchiment-de-capitaux-et-de-financement-du-terrorisme-en-france-2026"}], "bref": "Or et domiciliation rehaussés. **Promotion immobilière** ajoutée à l'**été 2027**."}]}, "anticor": {"resume": "L'AFA fait le bilan, le PNF juge la corruption d'agents publics étrangers.", "items": [{"date": "8 déc.", "titre": "AFA : bilan à un an du plan national 2025-2029", "texte": "Les 36 mesures sont engagées, 17 réalisées. Une circulaire du Premier ministre du 18 août 2026 renforce la prévention des atteintes à la probité.", "src": [{"l": "AFA", "u": "https://www.agence-francaise-anticorruption.gouv.fr/toutes-les-actualites/un-plus-tard-bilan-dapplication-du-plan-national-pluriannuel-de-lutte-contre"}], "bref": "**36 mesures** engagées, **17 réalisées**. Circulaire du **18 août 2026** sur la probité."}, {"date": "7-17 déc.", "titre": "PNF : procès pour corruption d'agents publics étrangers", "texte": "Concessions portuaires au Togo et en Guinée. 786 procédures en cours au PNF au 1er décembre.", "src": [{"l": "Tribunal judiciaire de Paris", "u": "https://www.tribunal-de-paris.justice.fr/75/actualites-mensuelles-parquet-national-financier"}], "bref": "Concessions portuaires au **Togo** et en **Guinée**. Audiences jusqu'au **17 décembre**."}]}, "vigil": {"resume": "Un arrêt pénal qui parle à tous les plans de vigilance.", "items": [{"date": "1er déc.", "titre": "Diligence raisonnée : l'arrêt de la semaine", "texte": "L'identification de toute la chaîne d'approvisionnement est exigée ; voir la fiche dans Décisions.", "src": [], "bref": "Identification de **toute la chaîne** exigée. Voir la fiche décision."}, {"date": "Calendrier", "titre": "Transposition de la CSDDD", "texte": "Directive (UE) 2026/470, transposition au plus tard le 26 juillet 2028. Pas d'acte nouveau cette semaine ; la loi de 2017 reste applicable.", "src": [{"l": "FIDH", "u": "https://www.fidh.org/fr/themes/entreprises-droits-humains-et-environnement/responsabilite-des-entreprises/transposition-du-devoir-de-vigilance-europeen-la-loi-francaise-ne-peut-pas-reculer"}], "bref": "Transposition au plus tard le **26 juillet 2028**. La loi de **2017** reste applicable."}]}, "deonto": {"resume": "RAS majeur cette semaine sur cet axe.", "items": [{"date": "11 déc.", "titre": "AMF : séance publique de la Commission des sanctions", "texte": "Dossier non communiqué à ce stade.", "src": [{"l": "AMF", "u": "https://www.amf-france.org/fr/sanctions-transactions/seances-de-la-commission-des-sanctions"}], "bref": "Séance publique le **11 décembre**. Dossier non communiqué."}]}}, "outils": [{"p": "lcb", "titre": "FAQ ACPR-Tracfin « de l'alerte au soupçon »", "date": "7 déc.", "texte": "Huit cas pratiques pour distinguer un signal d'alerte d'un soupçon justifiant une déclaration. Contexte : près de 280 000 déclarations en 2025 (+32 %).", "src": {"l": "lcb-ft.fr (relais)", "u": "https://www.lcb-ft.fr/news/acpr-tracfin-faq-declaration-soupcon"}}], "rattrapage": [{"p": "lcb", "t": "Le plan britannique regroupe les stratégies anticorruption, fraude, anti-blanchiment et recouvrement d'avoirs.", "src": {"l": "GOV.UK", "u": "https://www.gov.uk/government/publications/economic-crime-plan-2026-to-2029"}}, {"p": "vigil", "t": "La FIDH et neuf organisations demandent une clause de non-régression dans la transposition de la CSDDD.", "src": {"l": "FIDH", "u": "https://www.fidh.org/fr/themes/entreprises-droits-humains-et-environnement/responsabilite-des-entreprises/transposition-du-devoir-de-vigilance-europeen-la-loi-francaise-ne-peut-pas-reculer"}}, {"p": "lcb", "t": "Selon le GAFI, 132 juridictions sur 143 n'appliquent pas encore la Recommandation 15 à la finance décentralisée.", "src": {"l": "GAFI", "u": "https://www.fatf-gafi.org/en/news/targeted-report-decentralised-finance-2026.html"}}], "radar": [{"d": "2026-12-11", "label": "11 déc.", "p": "deonto", "t": "Séance publique, Commission des sanctions AMF", "action": "Suivre la décision"}, {"d": "2026-12-14", "label": "14 déc.", "p": "lcb", "t": "AMLA : audition sur les collèges de superviseurs", "action": "Écouter si le groupe est supervisé"}, {"d": "2026-12-17", "label": "17 déc.", "p": "anticor", "t": "Fin du procès PNF Togo / Guinée", "action": "Suivre le jugement"}, {"d": "2026-12-23", "label": "23 déc.", "p": "lcb", "t": "AMLA : fin de la consultation sur les collèges", "action": "Répondre si concerné"}, {"d": "2027-01-12", "label": "12 janv.", "p": "lcb", "t": "AMLA : audition sur le calcul des amendes", "action": "Évaluer l'exposition aux amendes"}, {"d": "2027-02-10", "label": "10 févr.", "p": "lcb", "t": "AMLA : audition sur le recours aux tiers", "action": "Recenser les prestataires KYC"}, {"d": "2027-02-25", "label": "25-26 févr.", "p": "lcb", "t": "AMLA : fin des consultations amendes et tiers", "action": "Déposer une contribution"}, {"d": "2027-07-10", "label": "10 juil. 2027", "p": "lcb", "t": "Application du règlement européen LCB-FT (AMLR)", "action": "Planifier la mise en conformité"}, {"d": "2028-07-26", "label": "26 juil. 2028", "p": "vigil", "t": "Date limite de transposition de la CSDDD", "action": "Cartographier la chaîne de valeur"}], "verifier": ["Cass. crim., 1er déc. 2026 : connue par un article de cabinet signalé comme généré par IA ; le site de la Cour de cassation n'a pas pu être lu.", "Affaire libyenne : le pourvoi annoncé par la presse n'est confirmé par aucune source lue ; Al Jazeera et le Club des juristes divergent sur la corruption.", "FAQ ACPR-Tracfin : connue par lcb-ft.fr seulement ; le site de Tracfin n'a pas pu être lu.", "Arrêtés de gel : personnes visées non lues."], "rien": ["Commission des sanctions de l'AFA, CJIP, sanctions ACPR et AMF publiées sur la période.", "Devoir de vigilance : aucun texte ni contentieux nouveau hors arrêt du 1er décembre.", "OFAC et ONU : non couverts par les sources lues, ce qui ne prouve pas l'absence de nouveautés."], "accroche": "Semaine dominée par la vigilance sur la chaîne de valeur et le durcissement du GAFI envers les États-Unis.", "alertes": ["**Cass. crim., 1er déc.** : connue par un article de cabinet ; texte officiel non consulté.", "**Affaire libyenne** : le pourvoi annoncé n'est confirmé par aucune source lue.", "**FAQ ACPR-Tracfin** : connue par un site relais ; publication officielle non consultée.", "**Arrêtés de gel** : personnes visées non vérifiées."]}]<!--/DATA-->
+</script>
+<main id="app"><div class="wrap"><p class="empty" style="padding-block:40px">Chargement de la veille…</p></div></main>
+
+<script>
+{
+const P={lcb:"LCB-FT",anticor:"Anticorruption",vigil:"Devoir de vigilance",deonto:"Déontologie"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=p=>`--c:var(--${P[p]?p:"lcb"})`;
+const link=s=>s&&s.u?`<a href="${esc(s.u)}">${esc(s.l)}</a>`:"";
+const JOURS=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
+const NOTES=["","Faible","Modéré","Substantiel","Élevé"];
+const S='fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
+const ART={
+lcb:`<svg viewBox="0 0 200 160" ${S}><g fill="currentColor" fill-opacity=".25"><circle cx="62" cy="22" r="10"/><circle cx="96" cy="12" r="10"/><circle cx="128" cy="26" r="10"/><circle cx="104" cy="42" r="10"/><circle cx="74" cy="46" r="10"/></g><path d="M58 22h8M92 12h8M124 26h8"/><path d="M34 62h132l-44 44v30H86v-30z"/><path d="M56 76h88M72 90h56"/><path d="M98 140v14M104 146v10"/><circle cx="160" cy="118" r="18"/><path d="M173 131l16 16"/><path d="M153 118h14"/></svg>`,
+anticor:`<svg viewBox="0 0 200 160" ${S}><rect x="58" y="22" width="76" height="38" rx="4" fill="currentColor" fill-opacity=".25" transform="rotate(-8 96 41)"/><circle cx="96" cy="41" r="8"/><rect x="30" y="54" width="116" height="78" rx="8"/><path d="M30 62l58 42 58-42"/><circle cx="150" cy="112" r="30" fill="currentColor" fill-opacity=".15"/><path d="M129 133l42-42"/></svg>`,
+vigil:`<svg viewBox="0 0 200 160" ${S}><path d="M14 128V96l14 10V96l14 10V84h12v44z" fill="currentColor" fill-opacity=".25"/><path d="M80 128V92l14 10V92l14 10V80h12v48z"/><path d="M146 128V88l14 10V88l14 10V76h12v52z"/><path d="M6 128h188"/><ellipse cx="63" cy="112" rx="9" ry="6"/><ellipse cx="73" cy="112" rx="9" ry="6"/><ellipse cx="129" cy="110" rx="9" ry="6"/><ellipse cx="139" cy="110" rx="9" ry="6"/><circle cx="40" cy="54" r="22"/><path d="M56 70l18 18"/><path d="M30 54h20M40 44v20"/></svg>`,
+deonto:`<svg viewBox="0 0 200 160" ${S}><path d="M100 20v118M70 140h60M34 40h132"/><circle cx="100" cy="20" r="6" fill="currentColor"/><path d="M34 40l-20 48M34 40l20 48M166 40l-20 48M166 40l20 48"/><path d="M10 88a24 12 0 0 0 48 0z" fill="currentColor" fill-opacity=".25"/><path d="M142 88a24 12 0 0 0 48 0z" fill="currentColor" fill-opacity=".25"/></svg>`,
+tool:`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="10" width="56" height="74" rx="6" fill="currentColor" fill-opacity=".12"/><path d="M28 28h32M28 40h32M28 52h20"/><circle cx="66" cy="66" r="16" fill="#fff"/><path d="M60 62a6 6 0 1 1 8 6c-2 1-2 2-2 4M66 77v1"/></svg>`
+};
+const BUNDLES=(()=>{let s="";[[4,0],[3,1],[2,2],[1,3]].forEach(([n,r])=>{for(let i=0;i<n;i++){s+=`<use href="#bn" x="${20+r*34+i*68}" y="${118-r*30}"/>`}});return `<svg viewBox="0 0 320 160" aria-hidden="true"><defs><g id="bn"><rect width="62" height="26" rx="3" fill="#1f8a4c" stroke="#14152b" stroke-width="2.5"/><rect x="5" y="4" width="52" height="18" rx="2" fill="none" stroke="#9fe0b8" stroke-width="1.5"/><rect x="24" y="-1" width="14" height="28" fill="#14152b"/><circle cx="12" cy="13" r="4" fill="#9fe0b8"/></g></defs><ellipse cx="160" cy="150" rx="150" ry="6" fill="#14152b" opacity=".15"/>${s}</svg>`})();
+let W=[],cur=null;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const app=document.getElementById("app"),wk=document.getElementById("wk");
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+document.getElementById("nav").innerHTML=`<a href="#top5">Briefing</a><a href="#decisions">Décisions</a>`+Object.keys(P).map(k=>`<a href="#${k}" style="${col(k)}"><i></i>${P[k]}</a>`).join("")+`<a href="#outils">Outils</a><a href="#radar">Radar</a><a href="#verif">À vérifier</a>`;
+
+function strip(w){
+  const a=parse(w.events.reduce((m,e)=>e.d<m?e.d:m,w.debut)),b=parse(w.fin),days=[];
+  for(let d=new Date(a);d<=b;d.setDate(d.getDate()+1))days.push(new Date(d));
+  return `<div class="week" style="--days:${days.length}">`+days.map(d=>{const ev=w.events.filter(e=>e.d===key(d));const we=d.getDay()%6===0;
+    return `<div class="day${we?" we":""}${ev.length?"":" none"}"><div class="dh"><span>${JOURS[d.getDay()]}</span><b>${d.getDate()}</b></div><div class="ps">${ev.map(e=>`<a class="pill" style="${col(e.p)}" href="#${esc(e.a)}">${esc(e.t)}</a>`).join("")}</div></div>`}).join("")+`</div>`;
+}
+function schema(s){
+  if(!s)return"";
+  if(s.type==="chaine")return `<h4>${esc(s.titre)}</h4><div class="chain">${s.etapes.map((e,i)=>`${i?'<div class="arw"></div>':""}<div class="node${i===s.trou?" gap":""}"><span>${esc(e)}</span>${i===s.trou?`<small>${esc(s.trouLabel)}</small>`:""}</div>`).join("")}</div>`;
+  return `<h4>${esc(s.titre)}</h4><ol class="steps">${s.etapes.map((e,i)=>`<li class="${i<s.actuel?"done":i===s.actuel?"now":"next"}">${esc(e)}</li>`).join("")}</ol>`;
+}
+function chart(c){
+  return `<div class="it wide"><span class="d">${esc(c.titre)}</span>${c.rows.map(r=>`<div class="meter"><span class="k">${esc(r.k)}</span><div class="segs${r.v<=2?" low":""}">${[1,2,3,4].map(n=>`<i class="${n<=r.v?"on":""}"></i>`).join("")}</div><span class="v">${NOTES[r.v]||""}</span><span class="l">${esc(r.l)}</span></div>`).join("")}<div class="srcs">${link(c.src)}</div></div>`;
+}
+function render(){
+  const w=cur;if(!w)return;
+  const cnt=k=>w.events.filter(e=>e.p===k).length;
+  const soon=new Date();soon.setDate(soon.getDate()+14);
+  const radar=[...w.radar].sort((a,b)=>a.d<b.d?-1:1);
+  app.innerHTML=`
+  <div class="wrap">
+  <section class="hero">
+    <div><p class="kicker">${esc(w.periode)} · générée le ${esc(w.genere)}</p><h1>${esc(w.titre)}</h1><p class="chapo">${esc(w.chapo)}</p>
+      <div class="count">${Object.keys(P).map(k=>`<a href="#${k}" style="${col(k)}"><b>${cnt(k)}</b><span>${P[k]}</span>${ART[k]}</a>`).join("")}</div></div>
+    <aside class="calc"><span class="lab">Le chiffre de la semaine</span>${BUNDLES}<div class="n">${esc(w.calc.chiffre)}</div><p>${esc(w.calc.texte)}</p>${link(w.calc.src)}</aside>
+  </section>
+  <p class="wkcap">La semaine jour par jour · touchez un événement pour l'ouvrir</p>
+  ${strip(w)}
+  <section class="sec" id="top5"><h2>Le briefing</h2><p class="sub">Les cinq faits qui comptent, avec leur impact compliance.</p>
+    <div class="top">${w.top.map((t,i)=>`<article class="card" style="${col(t.p)}"><div class="art"><span class="pl">${esc(P[t.p])}</span>${ART[t.p]||""}<span class="rk">${i+1}</span></div><div class="bd"><h3>${esc(t.titre)}</h3><p>${esc(t.texte)}</p><div class="imp">${esc(t.impact)}</div><div class="srcs">${t.src.map(link).join("")}</div></div></article>`).join("")}</div>
+  </section>
+  <section class="sec" id="decisions" style="padding-top:0"><h2>Jurisprudence, sanctions et décisions</h2><p class="sub">Chaque décision avec son schéma et la même grille de lecture.</p>
+    ${w.decisions.map(d=>`<article class="dec" style="${col(d.p)}"><div class="sch"><div><p class="who">${esc(d.qui)}</p><div class="ref">${esc(d.date)} · ${esc(d.ref)}</div></div><span class="badge ${d.statut==="secondaire"?"s2":""}">${d.statut==="secondaire"?"Source secondaire":"Source officielle"} · ${esc(P[d.p])}</span>${schema(d.schema)}</div>
+      <div class="txt">${d.note?`<div class="note">${esc(d.note)}</div>`:""}<div><h5>Faits et griefs</h5>${esc(d.faits)}</div><div><h5>Solution</h5>${esc(d.solution)}</div><div><h5>Mesures et montants</h5>${esc(d.mesures)}</div><div><h5>Source</h5><span class="srcs">${link(d.src)}</span></div><div class="act"><h5>Ce que doit faire un service compliance</h5>${esc(d.impact)}</div></div></article>`).join("")}
+    <div class="calme"><b>Calme plat ailleurs.</b> ${esc(w.calme)}</div>
+  </section>
+  </div>
+  ${Object.keys(P).map(k=>{const p=w.piliers[k]||{items:[]};return `<section class="band" id="${k}" style="${col(k)}"><div class="wrap"><div class="art">${ART[k]}<div><h2>${P[k]}</h2><p class="res">${esc(p.resume||"RAS majeur cette semaine sur cet axe.")}</p></div></div>
+    <div class="items">${p.items.map(it=>`<div class="it"><span class="d">${esc(it.date)}</span><h3>${esc(it.titre)}</h3><p>${esc(it.texte)}</p>${it.action?`<span class="a">→ ${esc(it.action)}</span>`:""}<div class="srcs">${(it.src||[]).map(link).join("")}</div></div>`).join("")}${p.chart?chart(p.chart):""}</div></div></section>`}).join("")}
+  <div class="wrap">
+  <section class="sec two" id="outils">
+    <div><h2>Les outils</h2><p class="sub">Guides, FAQ et cas pratiques publiés par les autorités.</p>${w.outils.map(o=>`<div class="tool" style="${col(o.p)}"><span style="color:var(--c)">${ART.tool}</span><div><h3>${esc(o.titre)}</h3><p>${esc(o.texte)}</p><div class="srcs">${esc(o.date)} · ${link(o.src)}</div></div></div>`).join("")||`<p class="empty">Rien cette semaine.</p>`}</div>
+    <div><h2>Le rattrapage</h2><p class="sub">En bref, d'un trait.</p><ul class="rat">${w.rattrapage.map(r=>`<li style="${col(r.p)}">${esc(r.t)} ${link(r.src)}</li>`).join("")}</ul></div>
+  </section>
+  <section class="sec" id="radar" style="padding-top:0"><h2>Radar : à anticiper</h2><p class="sub">Consultations, audiences et entrées en vigueur. Stations pleines : dans les deux prochaines semaines.</p>
+    <ol class="metro">${radar.map(r=>`<li class="${parse(r.d)<=soon?"soon":""}" style="${col(r.p)}"><span class="w">${esc(r.label)}</span><span class="st"><i></i></span><span class="t"><small>${esc(P[r.p])}</small>${esc(r.t)}</span></li>`).join("")}</ol>
+  </section>
+  <section class="sec two" id="verif" style="padding-top:0">
+    <div class="warn"><h3>À vérifier</h3><ul>${w.verifier.map(v=>`<li>${esc(v)}</li>`).join("")}</ul></div>
+    <div class="nil"><h3>Rien de nouveau</h3><ul>${w.rien.map(v=>`<li>${esc(v)}</li>`).join("")}</ul></div>
+  </section>
+  <footer>Veille automatisée à partir de sources publiques, à vérifier sur les sources citées. Elle ne constitue pas un avis juridique.</footer>
+  </div>`;
+}
+wk.addEventListener("change",()=>{cur=W.find(w=>w.id===wk.value);store.set("wk",cur.id);render();window.scrollTo(0,0)});
+try{
+  const raw=document.getElementById("veille-data").textContent.replace(/<!--\/?DATA-->/g,"");
+  W=JSON.parse(raw).sort((a,b)=>a.id<b.id?1:-1);
+  if(!W.length)throw new Error("vide");
+  wk.innerHTML=W.map(w=>`<option value="${esc(w.id)}">Semaine du ${esc(w.id.split("-").reverse().join("/"))}</option>`).join("");
+  cur=W.find(w=>w.id===store.get("wk"))||W[0];wk.value=cur.id;render();
+}catch(e){app.innerHTML=`<div class="wrap"><p class="empty" style="padding-block:40px">Impossible d'afficher la veille.</p></div>`}
+}
+</script>
