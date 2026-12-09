@@ -238,7 +238,7 @@ try{
   const raw=document.getElementById("veille-data").textContent.replace(/<!--\/?DATA-->/g,"");
   W=JSON.parse(raw).sort((a,b)=>a.id<b.id?1:-1);
   if(!W.length)throw new Error("vide");
-  wk.innerHTML=W.map(w=>`<option value="${esc(w.id)}">Semaine du ${esc(w.id.split("-").reverse().join("/"))}</option>`).join("");
+  wk.innerHTML=W.map(w=>`<option value="${esc(w.id)}">${esc(w.periode)}</option>`).join("");
   cur=W.find(w=>w.id===store.get("wk"))||W[0];wk.value=cur.id;render();
 }catch(e){app.innerHTML=`<div class="wrap"><p class="empty" style="padding-block:40px">Impossible d'afficher la veille.</p></div>`}
 }
